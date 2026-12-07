@@ -28,13 +28,9 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep React routes and the shared API client in the frontend. Route components own rendering and accessible loading, empty, and error states; requests use relative `/api` paths through the Vite proxy.
-- Logic tier: Keep API behavior and validation in Express routes/services. Services own business rules and return deliberate 4xx responses for invalid or missing resources rather than exposing cast errors as 500s.
-- Data tier: Use Mongoose models for persisted fields, references, required-field validation, and safe defaults. Keep seeding idempotent and preserve unrelated existing records.
-- Activity tracking: Validate the request fields and referenced user/team, persist their IDs with the activity type and minutes, and compute `points` and `occurredAt` on the server.
-- Team management: Require a name, retain the submitted name and mascot, and default members to an empty array when omitted.
-- Leaderboard: Aggregate activity points by team, order highest total first, and return 1-based ranks with the team name and total.
-- Workout suggestions: Find the requested user by email and recommend a workout whose focus reflects that user's goal or recent activity, with an explanatory reason; return a deliberate 4xx for an unknown email.
+
+- Presentation tier decision: The React 19 frontend owns the user interface, page routing, user interactions, and rendering. Route components and the shared API client belong in `octofit-tracker/frontend/src`; components use that client for all backend requests via relative `/api` paths through the Vite proxy, not direct Express URLs. Each route displays accessible loading, empty, success, and error states. React Router handles navigation and Bootstrap provides responsive styling. The Express backend owns API behavior, validation, and business rules, while persistence belongs to the backend data tier; keep business logic and database access out of the frontend.
+
 
 ## Implementation order
 
