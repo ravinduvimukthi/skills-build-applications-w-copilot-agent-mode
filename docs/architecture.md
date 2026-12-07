@@ -30,7 +30,11 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 
 - Presentation tier decision: The React 19 frontend owns the user interface, page routing, user interactions, and rendering. Route components and the shared API client belong in `octofit-tracker/frontend/src`; components use that client for all backend requests via relative `/api` paths through the Vite proxy, not direct Express URLs. Each route displays accessible loading, empty, success, and error states. React Router handles navigation and Bootstrap provides responsive styling. The Express backend owns API behavior, validation, and business rules, while persistence belongs to the backend data tier; keep business logic and database access out of the frontend.
-
+- Data tier decision: MongoDB is the persistence layer, accessed through Mongoose models in octofit-tracker/backend/src/models. Define schemas with required-field validation, appropriate references, and safe defaults. Keep seed data in octofit-tracker/backend/src/scripts/seed.ts and make seeding idempotent without deleting unrelated existing records.
+- Activity tracking approach: The backend activity service validates the submitted userId, teamId, activity type, and minutes. Verify that the referenced user and team exist and that their IDs are valid before creating an activity. Store the user and team references, type, and minutes, and calculate points and occurredAt on the server. Return a deliberate 4xx response for invalid input or missing references instead of a 500 error.
+- Team management approach: Validate that each team has a non-empty name, preserve the submitted name and mascot, and store member references as an array. Return HTTP 400 when the name is missing and ensure GET and POST team endpoints return the expected team data.
+- Leaderboard approach: Calculate each team's total points from its activities, sort teams by total points in descending order, and return each team's name, totalPoints, and 1-based rank. Return an empty leaderboard when no qualifying activity records exist.
+- Workout suggestions approach: Find the seeded user by the email in the route parameter, use that user's fitness goal and recent activity patterns to select relevant workouts, and include a reason explaining the recommendation. Return a deliberate 4xx response for an unknown email.
 
 ## Implementation order
 
@@ -38,6 +42,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 2. Implement the API service behavior against the existing contracts—activity and team operations, leaderboard aggregation, then user-specific workout suggestions; run the API contract tests.
 3. Replace the presentation placeholders with API-backed route content and accessible loading, empty, and error states; run the frontend contract tests.
 4. Run both build commands after the tier-specific tests pass. Keep the existing tier boundaries and ports; authentication remains out of scope.
+- Logic tier decision: The Express and TypeScript backend owns API routes, request validation, business logic, and service operations. Keep backend code in octofit-tracker/backend/src, expose API endpoints on port 8000, and return deliberate 4xx responses for invalid input or missing resources instead of exposing database errors as 500 responses.
 
 ## Test plan
 
