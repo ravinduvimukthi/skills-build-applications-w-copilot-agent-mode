@@ -47,7 +47,8 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Baseline results from the current test run:
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — 4 failed, 1 passed. The four failures show missing required validation for User, Team, Activity, and Workout fields; the seed/idempotency test passes. Acceptance: all five tests pass without regressing seed behavior.
+- Backend command: `npm test --prefix octofit-tracker/backend` — 8 failed, 1 passed (9 total), comprising the data- and API-contract results below.
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — 4 failed, 1 passed. The failing model-contract cases cover User `name`, `email`, and `fitnessGoal`; Team `name`, `mascot`, and default `members`; Activity `user`, `team`, `type`, `minutes`, `points`, and `occurredAt`; and Workout `focus`, `minutes`, and `difficulty`. The seed/idempotency test passes, including retention of unrelated records. Acceptance: all five tests pass without regressing seed behavior.
 - API command: `npm run test:api --prefix octofit-tracker/backend` — 4 failed. Activity and team invalid-input requests receive `501` instead of `400`; the leaderboard is empty; workout suggestions do not match the user's goal/activity. Acceptance: all four tests pass, including invalid/missing-reference 4xx responses, valid creation/listing, ranked totals, and user-matched suggestions.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — 15 failed. Failures cover API content and the workout request for a specific user, plus loading, empty, and accessible API-error states on all four routes. Acceptance: all 15 tests pass.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — not run in the baseline. Acceptance: TypeScript check succeeds.
