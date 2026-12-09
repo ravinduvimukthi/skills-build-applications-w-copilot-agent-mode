@@ -54,3 +54,11 @@ Baseline results from the current test run:
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — 15 failed. Failures cover API content and the workout request for a specific user, plus loading, empty, and accessible API-error states on all four routes. Acceptance: all 15 tests pass.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — not run in the baseline. Acceptance: TypeScript check succeeds.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — not run in the baseline. Acceptance: TypeScript check and Vite production build succeed.
+
+Final verification results:
+
+- Data-tier: `npm run test:data --prefix octofit-tracker/backend` — 5 passed.
+- API: `npm run test:api --prefix octofit-tracker/backend` — 4 passed.
+- Frontend: `npm test --prefix octofit-tracker/frontend` — 15 passed.
+- Backend build: `npm run build --prefix octofit-tracker/backend` — passed.
+- Frontend build: `npm run build --prefix octofit-tracker/frontend` — passed.
